@@ -1,0 +1,16 @@
+/*
+ * Your custom styles.
+ *
+ * This file loads after css/theme.css, so rules here override the theme.
+ * Keep your changes in this file so that you can update theme.css later
+ * without losing them.
+ *
+ * For example, to change the accent color and the link color:
+ *
+ * :root {
+ *     --theme-accent: #2e7d32;
+ *     --theme-link: #1565c0;
+ * }
+ *
+ * See css/theme.css for the full list of variables.
+ */

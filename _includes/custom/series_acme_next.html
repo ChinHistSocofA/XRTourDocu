@@ -1,0 +1,33 @@
+{% include root.html %}
+<div class="seriesContext">
+    <span class="seriesNext">
+        {% assign pages = site.pages | where: "series", "ACME series" | sort: "weight" %}
+        {% for pg in pages %}
+        {% if pg.series == "ACME series" %}
+        {% if pg.weight > page.weight %}
+        <a class="dropdown-item" href="{% include link.html url=pg.url %}"><button type="button" class="btn btn-primary">Next: {{pg.title}}</button></a>
+        {% break %}
+        {% endif %}
+        {% endif %}
+        {% endfor %}
+    </span>
+    &nbsp;
+    <div class="btn-group">
+        <button type="button" data-bs-toggle="dropdown" aria-expanded="false" class="btn btn-primary dropdown-toggle">Jump to:</button>
+        <ol class="dropdown-menu">
+            {% for pg in pages %}
+            {% if pg.series == "ACME series" %}
+            {% if pg.url == page.url %}
+            <li class="active" aria-current="page"> → {{pg.weight}}. {{pg.title}}</li>
+            {% else %}
+            <li>
+                <a class="dropdown-item" href="{% include link.html url=pg.url %}">{{pg.title}}</a>
+            </li>
+            {% endif %}
+            {% endif %}
+            {% endfor %}
+        </ol>
+    </div>
+</div>
+
+{% comment %} Copyright 2026 Google LLC {% endcomment %}

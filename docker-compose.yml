@@ -1,0 +1,8 @@
+services:
+  jekyll:
+    build: .
+    ports:
+      - "${PORT:-4000}:4000"
+      - "35729:35729"
+    volumes:
+      - ".:/srv/jekyll"

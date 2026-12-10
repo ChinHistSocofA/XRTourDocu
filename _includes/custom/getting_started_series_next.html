@@ -1,0 +1,14 @@
+{% include root.html %}
+<p>{% assign pages = site.pages | where: "series", "Getting Started" %}
+    {% for p in pages %}
+    {% if p.series == "Getting Started" %}
+    {% assign nextTopic = page.weight | plus: "1"  %}
+    {% if p.weight == nextTopic  %}
+    <a href="{% include link.html url=p.url %}"><button type="button" class="btn btn-primary">Next: {{p.title}}</button></a>
+    {% endif %}
+    {% endif %}
+    {% endfor %}
+</p>
+
+
+{% comment %} Copyright 2026 Google LLC {% endcomment %}
